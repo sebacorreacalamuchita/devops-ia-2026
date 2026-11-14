@@ -13,7 +13,7 @@ variable "environment" {
 variable "instance_type" {
   description = "Tipo de instancia EC2"
   type        = string
-  default     = "t3.small"
+  default     = "t3.micro"
 }
 
 variable "log_retention_days" {
