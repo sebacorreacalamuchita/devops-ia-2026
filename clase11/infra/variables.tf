@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "environment" {
   description = "Nombre del entorno (dev, qa)"
   type        = string
-  default     = "qa"
+  default     = "dev"
 }
 
 variable "instance_type" {
