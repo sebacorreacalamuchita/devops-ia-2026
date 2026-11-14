@@ -32,7 +32,7 @@ env:
   AWS_REGION: us-east-1
   TF_IN_AUTOMATION: "true"
   TF_VAR_bucket_name: ${{ vars.LAB_BUCKET_NAME }}
-  TF_VAR_http_cidr: ${{ vars.LAB_HTTP_CIDR }}
+  TF_VAR_http_cidrs: ${{ vars.LAB_HTTP_CIDR }}
 
 defaults:
   run:

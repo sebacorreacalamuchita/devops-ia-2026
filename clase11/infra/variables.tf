@@ -27,12 +27,12 @@ variable "bucket_name" {
   type        = string
 }
 
-variable "http_cidr" {
-  description = "IP autorizada para HTTP 80, en formato x.x.x.x/32 (LAB_HTTP_CIDR)"
-  type        = string
+variable "http_cidrs" {
+  description = "IPs autorizadas para HTTP 80, cada una en formato x.x.x.x/32 (LAB_HTTP_CIDR)"
+  type        = list(string)
 
   validation {
-    condition     = can(regex("/32$", var.http_cidr))
-    error_message = "http_cidr debe ser una única IP con /32."
+    condition     = length(var.http_cidrs) > 0 && alltrue([for c in var.http_cidrs : can(regex("^([0-9]{1,3}\\.){3}[0-9]{1,3}/32$", c))])
+    error_message = "http_cidrs debe tener al menos una IP, y cada una en formato x.x.x.x/32."
   }
 }
